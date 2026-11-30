@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Festa 2026//Clinigastro Primavera//PT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:festa2026-clinigastro-primavera-lembrete
+DTSTAMP:20261128T120000Z
+DTSTART:20261218T110000Z
+DTEND:20261218T113000Z
+SUMMARY:Hoje tem confra da empresa!
+DESCRIPTION:Festa 2026 Clinigastro e Primavera.
+Local: R. Domingos de Villa\, 585 - Imigrantes\, Criciúma - SC.
+Rota: https://www.google.com/maps/dir/?api=1&destination=-28.6764808\,-49.3210158
+LOCATION:R. Domingos de Villa\, 585 - Imigrantes\, Criciúma - SC
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoje tem confra da empresa!
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR
