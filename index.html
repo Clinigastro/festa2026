@@ -60,10 +60,30 @@
   .brands img{ display:block; height:auto; }
   .brands .c{ width:min(96px, 26vw); }
   .brands .p{ width:min(158px, 42vw); }
-  .join{ flex:none; display:flex; flex-direction:column; align-items:center; gap:6px; animation:twinkle 3.2s ease-in-out infinite; }
+  .join{ flex:none; display:flex; flex-direction:column; align-items:center; gap:6px; }
   .join i{ display:block; width:1px; height:30px; background:linear-gradient(180deg, transparent, var(--gold-d)); }
   .join i:last-child{ transform:scaleY(-1); }
-  @keyframes twinkle{ 0%,100%{ transform:scale(1) rotate(0deg); } 50%{ transform:scale(1.12) rotate(45deg); } }
+  .join svg{ display:block; animation:twinkle 4.5s ease-in-out infinite; }
+  @keyframes twinkle{ 0%,100%{ transform:scale(1); opacity:.85; } 50%{ transform:scale(1.15); opacity:1; } }
+
+  /* barra de atalhos no rodapé (celular) */
+  .dock{ display:none; }
+  @media (max-width:640px){
+    .wrap{ padding-bottom:calc(110px + env(safe-area-inset-bottom, 0px)); }
+    .dock{ display:grid; grid-template-columns:repeat(4,1fr); position:fixed; z-index:4; left:0; right:0; bottom:0;
+           padding:8px max(12px, env(safe-area-inset-right, 0px)) calc(8px + env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px));
+           background:rgba(8,18,31,.82); backdrop-filter:blur(18px) saturate(140%); -webkit-backdrop-filter:blur(18px) saturate(140%);
+           border-top:1px solid var(--edge); box-shadow:0 -10px 30px rgba(0,0,0,.35); }
+    .toast{ bottom:calc(84px + env(safe-area-inset-bottom, 0px)); }
+  }
+  .dk{ display:flex; flex-direction:column; align-items:center; gap:4px; padding:6px 2px; border:0; background:none; color:var(--muted); text-decoration:none;
+       font:500 11px/1 var(--ui); letter-spacing:.02em; cursor:pointer; border-radius:14px; -webkit-tap-highlight-color:transparent; }
+  .dk .bub{ width:44px; height:36px; border-radius:12px; display:grid; place-items:center; color:var(--gold-hi); background:rgba(255,255,255,.05); border:1px solid var(--edge); transition:transform .15s, background .2s; }
+  .dk:active .bub{ transform:scale(.92); }
+  .dk.waze .bub{ color:#fff; background:linear-gradient(145deg,#25C6D6,#14998F); border-color:transparent; }
+  .dk.lock .bub{ position:relative; }
+  .dk.lock .bub::after{ content:""; position:absolute; right:-3px; top:-3px; width:14px; height:14px; border-radius:50%; background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='6' y='11' width='12' height='9' rx='2' fill='%2308121F'/%3E%3Cpath d='M8.5 11V8.5a3.5 3.5 0 0 1 7 0V11' fill='none' stroke='%2308121F' stroke-width='2.4'/%3E%3C/svg%3E") center/10px no-repeat; }
+  .dk:focus-visible{ outline:2px solid var(--gold-hi); outline-offset:2px; }
 
   .date{ display:flex; align-items:center; gap:14px; padding:14px; }
   .cal{ flex:none; width:62px; border-radius:14px; overflow:hidden; text-align:center; background:var(--ivory); color:var(--paper-ink); box-shadow:0 8px 20px rgba(0,0,0,.35); }
@@ -291,6 +311,13 @@
   <footer><span class="orn" aria-hidden="true">~ te esperamos ~</span>Clinigastro Hospital Dia · Primavera Residencial Geriátrico</footer>
 </main>
 
+<nav class="dock" aria-label="Atalhos">
+  <button class="dk" id="dkCal" type="button"><span class="bub"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="15" r="1.8" fill="currentColor"/></svg></span>Lembrete</button>
+  <a class="dk waze" href="https://waze.com/ul?ll=-28.6764808,-49.3210158&amp;navigate=yes" target="_blank" rel="noopener"><span class="bub"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8 2 5 5 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-4-3-7-7-7z" fill="currentColor"/><circle cx="12" cy="9" r="2.6" fill="#14998F"/></svg></span>Waze</a>
+  <button class="dk" id="dkVid" type="button"><span class="bub"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 10.5 21 7.5v9l-5.5-3z" fill="currentColor"/></svg></span>Vídeo</button>
+  <button class="dk lock" id="dkFoto" type="button"><span class="bub"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.6-2.4h6.8L17 8h3a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 20H4a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 4 8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13.5" r="3.4" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>Fotos</button>
+</nav>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -353,6 +380,13 @@ const FOTOS = { liberado: false, link: "" };
     pb.classList.remove("shake"); void pb.offsetWidth; pb.classList.add("shake");
     toast('<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="#B8862B"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="#B8862B" stroke-width="2.2"/></svg><span>As fotos ficam disponíveis aqui depois da festa. Volte para conferir!</span>');
   });
+
+  // atalhos do rodapé
+  const go = el => el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+  $("dkCal").addEventListener("click", ()=>{ if(ro.hidden){ ro.hidden=false; rb.setAttribute("aria-expanded","true"); } go(rb.closest(".panel")); });
+  $("dkVid").addEventListener("click", ()=>{ if(pl.hidden) vb.click(); else go(pl); });
+  $("dkFoto").addEventListener("click", ()=>{ go(pb); pb.click(); });
+  if(FOTOS.liberado) $("dkFoto").classList.remove("lock");
 
   // convite inclina levemente com o dedo/mouse
   const inv = document.getElementById("invite");
