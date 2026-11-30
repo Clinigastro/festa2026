@@ -70,19 +70,23 @@
   .dock{ display:none; }
   @media (max-width:640px){
     .wrap{ padding-bottom:calc(110px + env(safe-area-inset-bottom, 0px)); }
-    .dock{ display:grid; grid-template-columns:repeat(4,1fr); position:fixed; z-index:4; left:0; right:0; bottom:0;
-           padding:8px max(12px, env(safe-area-inset-right, 0px)) calc(8px + env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px));
-           background:rgba(8,18,31,.82); backdrop-filter:blur(18px) saturate(140%); -webkit-backdrop-filter:blur(18px) saturate(140%);
-           border-top:1px solid var(--edge); box-shadow:0 -10px 30px rgba(0,0,0,.35); }
-    .toast{ bottom:calc(84px + env(safe-area-inset-bottom, 0px)); }
+    .dock{ display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); position:fixed; z-index:4;
+           left:max(12px, env(safe-area-inset-left, 0px)); right:max(12px, env(safe-area-inset-right, 0px)); bottom:calc(12px + env(safe-area-inset-bottom, 0px));
+           max-width:420px; margin:0 auto; padding:6px; border-radius:24px;
+           background:linear-gradient(180deg, rgba(20,36,60,.42), rgba(8,18,31,.52)); backdrop-filter:blur(22px) saturate(160%); -webkit-backdrop-filter:blur(22px) saturate(160%);
+           border:1px solid rgba(255,255,255,.14); box-shadow:inset 0 1px 0 rgba(255,255,255,.10), 0 14px 34px rgba(0,0,0,.35); }
+    .dock::before{ content:""; position:absolute; left:18%; right:18%; top:-1px; height:1px; background:linear-gradient(90deg, transparent, rgba(247,220,146,.7), transparent); }
+    .toast{ bottom:calc(96px + env(safe-area-inset-bottom, 0px)); }
   }
-  .dk{ display:flex; flex-direction:column; align-items:center; gap:4px; padding:6px 2px; border:0; background:none; color:var(--muted); text-decoration:none;
-       font:500 11px/1 var(--ui); letter-spacing:.02em; cursor:pointer; border-radius:14px; -webkit-tap-highlight-color:transparent; }
-  .dk .bub{ width:44px; height:36px; border-radius:12px; display:grid; place-items:center; color:var(--gold-hi); background:rgba(255,255,255,.05); border:1px solid var(--edge); transition:transform .15s, background .2s; }
-  .dk:active .bub{ transform:scale(.92); }
-  .dk.waze .bub{ color:#fff; background:linear-gradient(145deg,#25C6D6,#14998F); border-color:transparent; }
-  .dk.lock .bub{ position:relative; }
-  .dk.lock .bub::after{ content:""; position:absolute; right:-3px; top:-3px; width:14px; height:14px; border-radius:50%; background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='6' y='11' width='12' height='9' rx='2' fill='%2308121F'/%3E%3Cpath d='M8.5 11V8.5a3.5 3.5 0 0 1 7 0V11' fill='none' stroke='%2308121F' stroke-width='2.4'/%3E%3C/svg%3E") center/10px no-repeat; }
+  .dk{ position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; min-width:0; padding:9px 2px 8px; border:0; background:none;
+       color:rgba(243,241,234,.78); text-decoration:none; font:500 11px/1.1 var(--ui); letter-spacing:.01em; text-align:center; cursor:pointer; border-radius:18px;
+       transition:background .2s, color .2s; -webkit-tap-highlight-color:transparent; }
+  .dk + .dk::before{ content:""; position:absolute; left:0; top:22%; bottom:22%; width:1px; background:rgba(255,255,255,.08); }
+  .dk .bub{ position:relative; display:grid; place-items:center; color:var(--gold-hi); transition:transform .15s ease; }
+  .dk:hover, .dk:active{ background:rgba(231,184,74,.12); color:var(--text); }
+  .dk:active .bub{ transform:scale(.88); }
+  .dk span.l{ display:block; max-width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .dk.lock .bub::after{ content:""; position:absolute; right:-7px; top:-5px; width:13px; height:13px; border-radius:50%; background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='6' y='11' width='12' height='9' rx='2' fill='%2308121F'/%3E%3Cpath d='M8.5 11V8.5a3.5 3.5 0 0 1 7 0V11' fill='none' stroke='%2308121F' stroke-width='2.4'/%3E%3C/svg%3E") center/10px no-repeat; }
   .dk:focus-visible{ outline:2px solid var(--gold-hi); outline-offset:2px; }
 
   .date{ display:flex; align-items:center; gap:14px; padding:14px; }
@@ -312,10 +316,10 @@
 </main>
 
 <nav class="dock" aria-label="Atalhos">
-  <button class="dk" id="dkCal" type="button"><span class="bub"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="15" r="1.8" fill="currentColor"/></svg></span>Lembrete</button>
-  <a class="dk waze" href="https://waze.com/ul?ll=-28.6764808,-49.3210158&amp;navigate=yes" target="_blank" rel="noopener"><span class="bub"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8 2 5 5 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-4-3-7-7-7z" fill="currentColor"/><circle cx="12" cy="9" r="2.6" fill="#14998F"/></svg></span>Waze</a>
-  <button class="dk" id="dkVid" type="button"><span class="bub"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 10.5 21 7.5v9l-5.5-3z" fill="currentColor"/></svg></span>Vídeo</button>
-  <button class="dk lock" id="dkFoto" type="button"><span class="bub"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.6-2.4h6.8L17 8h3a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 20H4a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 4 8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13.5" r="3.4" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>Fotos</button>
+  <button class="dk" id="dkCal" type="button"><span class="bub"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="15" r="1.8" fill="currentColor"/></svg></span><span class="l">Lembrete</span></button>
+  <a class="dk" href="https://waze.com/ul?ll=-28.6764808,-49.3210158&amp;navigate=yes" target="_blank" rel="noopener"><span class="bub"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8 2 5 5 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-4-3-7-7-7z" fill="currentColor"/><circle cx="12" cy="9" r="2.6" fill="#08121F"/></svg></span><span class="l">Localização</span></a>
+  <button class="dk" id="dkVid" type="button"><span class="bub"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 10.5 21 7.5v9l-5.5-3z" fill="currentColor"/></svg></span><span class="l">Como chegar</span></button>
+  <button class="dk lock" id="dkFoto" type="button"><span class="bub"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.6-2.4h6.8L17 8h3a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 20H4a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 4 8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13.5" r="3.4" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><span class="l">Fotos</span></button>
 </nav>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
